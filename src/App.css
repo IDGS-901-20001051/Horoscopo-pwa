@@ -1,42 +1,174 @@
-#root {
-  max-width: 1280px;
-  margin: 0 auto;
-  padding: 2rem;
+/* App.css */
+.horoscope-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  width: 100%;
+  padding: 20px;
+  box-sizing: border-box; /* Asegura que el padding no cause desbordamiento */
+  background: none; /* El fondo ya lo maneja body en index.css */
+}
+
+.main-title {
+  font-family: 'Playfair Display', serif; /* Una fuente más elegante para el título */
+  font-size: 4.5em; /* Un poco más grande para el título principal */
+  color: #E0E7FF; /* Un color blanco azulado que resalte */
+  margin-bottom: 40px;
+  text-shadow: 0 0 20px rgba(138, 164, 255, 0.8), /* Sombra más pronunciada para mejor legibilidad */
+               0 0 30px rgba(138, 164, 255, 0.6); 
+  letter-spacing: 3px; /* Espaciado entre letras para un look más místico */
+}
+
+.content-wrapper {
+  display: flex;
+  flex-wrap: wrap; /* Permite que las tarjetas se envuelvan en pantallas pequeñas */
+  gap: 30px; /* Espacio entre las tarjetas */
+  justify-content: center;
+  align-items: flex-start; /* Alinea las tarjetas en la parte superior */
+  width: 100%;
+  max-width: 1200px; /* Limita el ancho máximo del contenido */
+}
+
+.input-card, .output-card {
+  background-color: var(--color-dark-card);
+  border-radius: 15px;
+  padding: 35px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3); /* Sombra más pronunciada */
+  flex: 1; /* Permite que las tarjetas crezcan y ocupen espacio */
+  min-width: 300px; /* Ancho mínimo para las tarjetas */
+  max-width: 500px; /* Ancho máximo para que no se extiendan demasiado */
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  border: 1px solid rgba(255, 255, 255, 0.1); /* Borde suave */
+}
+
+.card-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 2em;
+  color: var(--color-text-accent);
+  margin-bottom: 20px;
   text-align: center;
 }
 
-.logo {
-  height: 6em;
-  padding: 1.5em;
-  will-change: filter;
-  transition: filter 300ms;
-}
-.logo:hover {
-  filter: drop-shadow(0 0 2em #646cffaa);
-}
-.logo.react:hover {
-  filter: drop-shadow(0 0 2em #61dafbaa);
+.input-card form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
 }
 
-@keyframes logo-spin {
-  from {
-    transform: rotate(0deg);
+.input-card label {
+  font-size: 1.1em;
+  color: var(--color-text-light);
+  margin-bottom: 5px;
+  text-align: left; /* Alinea la etiqueta a la izquierda */
+}
+
+.input-card button {
+  margin-top: 20px;
+  width: 100%; /* El botón ocupa todo el ancho del formulario */
+  padding: 15px;
+  font-size: 1.2em;
+  letter-spacing: 1px;
+}
+
+.output-card {
+  text-align: center;
+  justify-content: center;
+  align-items: center;
+}
+
+.sign-text {
+  font-size: 1.6em;
+  color: var(--color-text-light);
+  margin-bottom: 15px;
+}
+
+.sign-text span {
+  color: var(--color-text-accent);
+  font-weight: 700;
+}
+
+.sign-image-wrapper {
+  width: 150px; /* Tamaño del contenedor de la imagen */
+  height: 150px;
+  margin: 0 auto 20px auto; /* Centra la imagen y agrega margen inferior */
+  border-radius: 50%; /* Si quieres que la imagen sea circular */
+  overflow: hidden; /* Asegura que la imagen se recorte si es circular */
+  background-color: rgba(255, 255, 255, 0.05); /* Fondo sutil para la imagen */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 0 15px rgba(138, 164, 255, 0.2); /* Sombra para el círculo */
+}
+
+.sign-image {
+  width: 100%;
+  height: 100%;
+  object-fit: contain; /* Ajusta la imagen dentro del contenedor sin recortarla */
+  filter: drop-shadow(0 0 8px rgba(138, 164, 255, 0.3)); /* Sombra para la imagen del signo */
+}
+
+.user-name-output {
+  font-size: 1.4em;
+  font-weight: 600;
+  color: var(--color-text-light);
+  margin-bottom: 10px;
+}
+
+.sign-description {
+  font-size: 1.1em;
+  line-height: 1.6;
+  color: var(--color-text-light);
+  text-align: justify; /* Justifica el texto para una mejor lectura */
+  margin-top: 10px;
+}
+
+.no-horoscope-message {
+  font-style: italic;
+  color: #a0a0b0;
+  margin-top: 50px;
+}
+
+/* Responsividad para pantallas más pequeñas */
+@media (max-width: 768px) {
+  .main-title {
+    font-size: 2.5em;
+    margin-bottom: 30px;
   }
-  to {
-    transform: rotate(360deg);
+  .content-wrapper {
+    flex-direction: column; /* Apila las tarjetas verticalmente */
+    align-items: center;
+    gap: 25px;
   }
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  a:nth-of-type(2) .logo {
-    animation: logo-spin infinite 20s linear;
+  .input-card, .output-card {
+    width: 90%; /* Ocupa casi todo el ancho disponible */
+    max-width: 450px; /* Limita el ancho máximo incluso en móvil */
+    padding: 25px;
   }
-}
-
-.card {
-  padding: 2em;
-}
-
-.read-the-docs {
-  color: #888;
+  .card-title {
+    font-size: 1.7em;
+  }
+  .input-card label {
+    font-size: 1em;
+  }
+  .input-card button {
+    padding: 12px;
+    font-size: 1.1em;
+  }
+  .sign-text {
+    font-size: 1.4em;
+  }
+  .sign-image-wrapper {
+    width: 120px;
+    height: 120px;
+  }
+  .user-name-output {
+    font-size: 1.2em;
+  }
+  .sign-description {
+    font-size: 1em;
+  }
 }
